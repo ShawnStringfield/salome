@@ -13,7 +13,11 @@ Keep the existing home-page copy and The Setup unchanged; add one services link.
 ## Sources and boundaries
 - Newer IQVIA DOCX resume is authoritative; older Technical Lead PDF corroborates UI experience.
 - CVS engagement ended December 2026. No private contact details, location, rates, resume download, or unverified outcomes.
-- WEL-353 Author copy is pending. These short factual descriptions are provisional.
+- WEL-353 Author copy is available at `WellRooted/Marketing/Market Ready/services-page.md`.
+- Use Author's public prose for the hero, services and contact sections. Retain the site's
+  `hello@wellrooted.io` contact address as WEL-361 requires; the draft's resume email is not used.
+- Lay out the longer service copy as readable stacked sections. Preserve selected-work
+  summaries until WEL-355 delivers the full case studies for WEL-362.
 - Draft PR and non-production Netlify preview only. Shawn approves before merge.
 
 ## Verification
