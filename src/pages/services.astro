@@ -4,22 +4,45 @@ const description = 'Senior React and TypeScript development, accessible UI, AI 
 const contact = 'mailto:hello@wellrooted.io';
 const selectedWork = [
   {
-    id: 'cvs-health',
-    name: 'CVS Health',
-    context: 'Senior React Engineer via Hays · Nov 2024–Dec 2026',
-    text: 'Built React and TypeScript micro-frontends that teams could deploy independently, with a shared library of accessible UI components. Audited interfaces against WCAG 2.1 and tested components with Jest and React Testing Library.',
-  },
-  {
     id: 'wellrooted',
     name: 'Wellrooted / AgentOS',
+    headline: 'A business that keeps moving on a schedule',
     context: 'Independent project · 2026',
-    text: 'Built Python services to collect, classify and route email, and turn documents into searchable text and vector embeddings in PostgreSQL. Added automated tests for message parsing, routing and retention rules.',
+    problem: 'When you run a business alone, the work around the work never stops: email, planning, content, follow-ups, system checks. Much of it repeats every day, and things slip when one person has to remember it all.',
+    work: [
+      'I designed and built the system my own business runs on. Four AI assistants start on a schedule, each with one job: engineering, writing, content planning, or operations. They pick up tasks from the project board, do the work, and leave it ready for review.',
+      'The important decisions stay with a person. A social post goes out only after I approve that exact version, and any edit cancels the approval. If a scheduled run fails, I get an alert with the reason.',
+      'The system also sorts incoming email and makes business files searchable by keyword or meaning, with private and public files kept in separate databases.',
+    ],
+    result: [
+      'From December 10 to 24, 2026, all 91 scheduled runs finished without a failure. The system has sorted more than 1,200 emails since May and keeps about 3,000 files searchable.',
+      'The same approach can work for invoices, customer follow-up, or reporting in another business.',
+    ],
+    tools: 'Python, PostgreSQL, pgvector, Codex, Linear, Slack',
   },
   {
-    id: 'crypsis',
-    name: 'Crypsis Group',
-    context: 'Frontend Lead · Mar 2019–Oct 2021',
-    text: 'Led three engineers, designed a shared React component library for two production applications, and established testing standards for an internal tool.',
+    id: 'cvs-health',
+    name: 'CVS Health',
+    headline: 'Shared components, independent releases',
+    context: 'Senior React Engineer via Hays · Nov 2024–Dec 2026',
+    problem: 'Teams needed to deploy their applications independently while keeping the interface consistent across applications.',
+    work: [
+      'During my contract at CVS Health, I built React 18 and TypeScript micro-frontends around a shared library of accessible UI components. I worked with product and design teams to standardize component behavior, audited interfaces against WCAG 2.1, and tested components with Jest and React Testing Library.',
+    ],
+    result: ['Teams could deploy independently while using the same component library and shared interface standards.'],
+    tools: 'React 18, TypeScript, Jest, React Testing Library, WCAG 2.1 accessibility audits',
+  },
+  {
+    id: 'fevo',
+    name: 'Fevo',
+    headline: 'A faster checkout, with fewer mobile drop-offs',
+    context: 'React Developer, Contract · Feb 2023–Dec 2023',
+    problem: 'The checkout needed faster page loads and a simpler path to completion on mobile.',
+    work: [
+      'I upgraded the checkout application to React 18 and built a shared checkout library. Working with product managers, I simplified the mobile checkout experience. I also added language switching for international markets and integrated Google Analytics to track where customers dropped out.',
+    ],
+    result: ['Page load times improved by 30%, and mobile checkout completion rates increased by 20%.'],
+    tools: 'React 18, Google Analytics',
   },
 ];
 ---
@@ -104,13 +127,20 @@ const selectedWork = [
       <section id="work" class="work" aria-labelledby="work-title">
         <p class="label">Selected work</p>
         <h2 id="work-title">Experience behind the work.</h2>
-        <!-- WEL-362: expand these resume-backed summaries with approved case studies. -->
         <div class="work-list">
           {selectedWork.map((work) => (
             <article id={work.id}>
               <h3>{work.name}</h3>
               <p class="context">{work.context}</p>
-              <p>{work.text}</p>
+              <p class="headline">{work.headline}</p>
+              <h4>Problem</h4>
+              <p>{work.problem}</p>
+              <h4>What I did</h4>
+              {work.work.map((text) => <p>{text}</p>)}
+              <h4>Result</h4>
+              {work.result.map((text) => <p>{text}</p>)}
+              <h4>Tools</h4>
+              <p>{work.tools}</p>
             </article>
           ))}
         </div>
@@ -175,9 +205,13 @@ const selectedWork = [
   .service-list ul { color: var(--body); padding-left: 20px; display: grid; gap: 10px; }
   .service-list ul + p { margin-top: 20px; }
   .service-list strong { color: var(--text); font-weight: 600; }
-  .work-list { display: grid; gap: 36px; max-width: 700px; }
+  .work-list { display: grid; gap: 56px; max-width: 700px; }
+  .work-list article { scroll-margin-top: 24px; }
   .work-list h3 { margin-bottom: 8px; }
   .context { font-size: 13px; margin-bottom: 12px; }
+  .headline { color: var(--text); font-size: 18px; line-height: 1.5; }
+  h4 { color: var(--blue); font-size: 13px; font-weight: 600; margin: 20px 0 6px; }
+  .work-list h4 + p + p, .work-list p + p:not(.context):not(.headline) { margin-top: 12px; }
   .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
   .contact-grid article { position: relative; background: var(--surface); padding: 32px; border-radius: 6px; display: flex; flex-direction: column; }
   .contact-grid article::before { content: ''; position: absolute; top: -1px; left: 32px; width: 80px; height: 2px; background: var(--blue); }
